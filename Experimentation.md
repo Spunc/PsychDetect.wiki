@@ -22,3 +22,6 @@ Psychdetect allows you to conduct [psychoacoustic](https://en.wikipedia.org/wiki
 See a flowchart of the procedure (with errors excluded) below:
 ![Flowchart of go/no go procedure](images/trial_flowchart.gif)
 
+Another flowchart shows what happens, if the subject responds before a stimulus has been emitted:
+![Flowchart of an errorneous respons](images/error_flowchart.gif)
+
