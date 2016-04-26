@@ -28,3 +28,18 @@ Another flowchart shows what happens, if the subject responds before a stimulus 
 
 ![Flowchart of an errorneous respons](images/error_flowchart.gif)
 
+# Analysing experimental data
+
+Go/no go are commonly analysed by means of the [Signal Detection Theory](https://en.wikipedia.org/wiki/Detection_theory).
+
+To make use of it, we need to measure four categories: **hits**, **misses**, **correct rejections** and **false alarms**. While the former two categories are easily identified in a go/no go experiment, the latter have to be defined. One possibility is to treat a go/no go experiment as if it was a *two alternatives forced choice* (2AFC) task. As the name suggests, during a 2AFC experiment, a subjects is prompted to respond with one of two choices. In the case of a signal detection task, these will be "signal is present" and "signal is not present".
+
+The trick is then to have sham or catch trials with no stimuli present next to the real trials, and to only look for responses within a predefined time window (maximum reaction time) directly after stimulus or non-stimulus presentation. The mapping between experimental events and detection theory categories is then as follows:
+
+| Trial category | Response | Detection theory category |
+| -------------- | -------- | ------------------------- |
+| trial          | yes      | hit                       |
+| trial          | no       | miss                      |
+| catch trial    | yes      | false alarm               |
+| catch trial    | no       | correct rejection         |
+
