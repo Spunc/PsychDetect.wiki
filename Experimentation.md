@@ -20,4 +20,5 @@ Psychdetect allows you to conduct [psychoacoustic](https://en.wikipedia.org/wiki
 5. After each subject's response, he needs again to signal his readiness to start the next trial.
 
 See a flowchart of the procedure (with errors excluded) below:
-![Flowchart of go/no go procedure](images/trial_flowChart.svg)
+![Flowchart of go/no go procedure](images/trial_flowchart.gif)
+
