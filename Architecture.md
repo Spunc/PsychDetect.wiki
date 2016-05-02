@@ -16,10 +16,6 @@ The constructor is:
 
 An important property of `ExperimentController` is `maxReactionTime`. `maxReactionTime` defines the length of the time window during which responses of the subject will be taken into account. The time window starts with the onset of the last played `Stimulus` (this point in time is stored within the property `lastAOTime` of `AudioPlayer`). A response that was made within `maxReactionTime` will be classified as *hit* or *false alarm*, depending on the trial involved being a target or a non-target (sham or catch) trial. Responses that happen outside the time window are ignored.
 
-There are two basic possibilities to change the behaviour of the experimental procedure:
-  1. Use different implementations of `AudioObjectGenerator`, `AudioPlayer`, and `InputOutputDevice`
-  2. Create subclasses of `ExperimentState` and integrate them into `ExperimentController`
-
 ## AudioObjectGenerator
 
 `AudioObjectGenerator` is just very basic iterator interface. The method `next()` provides the next `AudioObject` to be played by the `AudioPlayer`. The kind of `AudioObject` determines what will be played.
@@ -40,6 +36,10 @@ The method `getEvent()` returns a `ExperimentEventData` object that characterize
 * `Yes_NoReward` it is a target, but a response should not be rewarded
 * `No` it is not a target, a response will not be rewarded
 
+Subclasses of `Stimulus` define further properties that are used by the `AudioPlayer` to create the sound corresponding to the `Stimulus`. E. g. the class `ToneStimulus` defines the properties `frequency` and `level`.
+
+*Attention:* Although catch trials typically do not require the `AudioPlayer` to create sound samples for them, they are still sent to the `AudioPlayer`. And because responses are critical for catch trials, catch trials must inherit from `Stimulus` and the property `target` must be set to `Target.No`. You can use `NullStimulus` as an implementation for catch trials. Often the only thing an `AudioPlayer` does after receiving a catch trial is to actualize `lastAOTime`.
+
 ## AudioPlayer
 
 This class makes the sound. It plays `AudioObject`s and potentially other things e. g. background noise (like `ContinuousBgndAudioPlayer` does) for distraction or masking.
@@ -49,3 +49,9 @@ The methods it must implement are:
 * `playAudioObject()` - to play an `AudioObject`
 
 It also must actualize the property `lastAOTime` which contains the system time point, when the last `AudioObject` was played. This time must correspond as exact as possible to the time when the `AudioObject` actually was emitted by the loudspeakers or headphones.
+
+## InputOutputDevice
+
+This class represents the software interface of a physical or a software-emulated I/O device. Its interface is best adapted to the [Arduino](https://en.wikipedia.org/wiki/Arduino) (the actual implementation of `InputOutputDevice` to be used with an Arduino is `ArduinoDevice`). It has two methods:
+* `send(pin, value)` - use this function to send a value to the specified pin of the I/O device. `ExperimentController` uses this function to send a trigger pulse to the pin specified in `ExperimentController.pins.feeder` for releasing rewards.
+* `signalEvent(pin, value)` - this function should be called, when the I/O device registered subject inputs (e. g. subject signals ready state or subject responds). Each call to this function will trigger a `DataReceived` event with an `InputDeviceData` data object that contains the pin involved and the new value. `ExperimentController` listens to these events. At the moment, it only reacts upon events that involve the pin specified in `ExperimentController.pins.sensor`. A value of 1 at this pins signals that the subject is ready. A change to 0 signals a response.
