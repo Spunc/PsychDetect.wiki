@@ -24,7 +24,7 @@ See a flowchart of the procedure (with errors excluded) below:
 ![Flowchart of go/no go procedure](images/trial_flowchart.gif)
 
 
-Another flowchart shows what happens, if the subject responds before a stimulus has been emitted:
+Another flowchart shows what happens, if the subject responds before a stimulus has been emitted, which is an error:
 
 ![Flowchart of an errorneous respons](images/error_flowchart.gif)
 
