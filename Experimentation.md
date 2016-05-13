@@ -26,12 +26,14 @@ PsychDetect allows you to conduct [psychoacoustic](https://en.wikipedia.org/wiki
 See a flowchart of the procedure (with errors excluded) below:
 
 ![Flowchart of go/no go procedure](images/trial_flowchart.gif)
+
 An instance of `ExperimentController` is used to control the operation of an experiment. You run an experiment by calling the `start()` method. The experiment is the in idle mode. If the subject is ready, he can initialize the next trial by operating the I/O device. The experiment controller will then move on to the trial state by starting a stopwatch that counts down a random waiting interval, before the next `Stimulus` will be send to the `AudioPlayer`. Another stopwatch measures the time since the `AudioPlayer` began to play the `Stimulus`. The subject can respond to the stimulus by operating the I/O device. If he responds within the predefined maximum reaction time, he will earn a reward and the experiment goes to idle mode. If he does not react, the `ExperimentController` stays in trails state and will directly initialize the next trial, which again starts with a random waiting interval.
 
 
 See below for what happens, if the subject responds before a stimulus has been emitted, thus, when he responds during the random waiting interval:
 
 ![Flowchart of an errorneous respons](images/error_flowchart.gif)
+
 If the subject responds during the random waiting interval, the current trial is interrupted and the response is an error. Error may or may not be punished. In any case, after a response has been made, the experiment goes to idle mode and the subject needs again to operate the I/O device to go on with the experiment. The next trial that follows will always be the interrupted trial. This prevents the subject from employing a strategy of responding with constant short reaction times, whereby he will earn rewards for all trials with a short waiting interval and skip all trials with longer ones.
 
 # Analysing experimental data
